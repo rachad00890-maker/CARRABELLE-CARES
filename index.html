@@ -1,1 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CARRABELLE CARES | carrabellecares.store — Community Support & Neighbor Assistance in Carrabelle, FL</title>
+  <meta name="description" content="Official website of CARRABELLE CARES (Federal EIN: 20-4775253), a Carrabelle, Florida 501(c)(3) nonprofit dedicated to neighborly assistance, food and essential supplies, family support, and coastal community resilience." />
 
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            harbor: {
+              950: '#081822',
+              900: '#0E2938',
+              800: '#163D52',
+              700: '#215570',
+            },
+            seafoam: {
+              700: '#0F766E',
+              600: '#0D9488',
+              500: '#14B8A6',
+              400: '#2DD4BF',
+              100: '#CCFBF1',
+              50: '#F0FDFA',
+            },
+            sunset: {
+              600: '#C2410C',
+              500: '#EA580C',
+              400: '#FB923C',
+              100: '#FFEDD5',
+              50: '#FFF7ED',
+            },
+            drift: {
+              300: '#D3CFC6',
+              200: '#E5E1D9',
+              100: '#F2EFE9',
+              50: '#FAF9F6',
+            },
+            ink: {
+              900: '#102029',
+              700: '#334752',
+              600: '#4E636E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .page-view {
+      display: none;
+      animation: viewIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .page-view.active {
+      display: block;
+    }
+    @keyframes viewIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .coastal-grid {
+      background-image:
+        radial-gradient(circle at 86% 18%, rgba(13, 148, 136, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 12% 82%, rgba(234, 88, 12, 0.08) 0%, transparent 45%),
+        linear-gradient(to right, rgba(16, 32, 41, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 32, 41, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+  </style>
+</head>
+<body class="bg-drift-50 text-ink-900 font-sans antialiased flex flex-col min-h-screen selection:bg-seafoam-100 selection:text-harbor-900">
+
+  <!-- Top Official Verification Bar -->
+  <div class="bg-harbor-950 text-drift-100 text-xs py-2.5 px-4 border-b border-harbor-800">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1.5 text-center sm:text-left">
+      <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-3 gap-y-1">
+        <span class="inline-flex items-center gap-2 font-bold tracking-wider text-white uppercase">
+          <span class="w-2 h-2 rounded-full bg-seafoam-400 animate-pulse"></span>
+          CARRABELLE CARES
+        </span>
+        <span class="hidden md:inline text-harbor-700">•</span>
+        <span class="text-slate-300">501(c)(3) Nonprofit • Federal EIN: <strong class="text-seafoam-400 font-mono">20-4775253</strong></span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+        <a href="mailto:query@carrabellecares.store" class="text-sunset-400 hover:text-white underline decoration-seafoam-500 underline-offset-2 transition">
+          query@carrabellecares.store
+        </a>
+        <span class="hidden lg:inline text-slate-300">93 TALLAHASSEE ST, CARRABELLE FL 32322</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-drift-50/95 backdrop-blur-md border-b border-drift-200 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Custom Lighthouse / Care Emblem -->
+        <a href="#home" data-route="home" class="nav-link flex items-center gap-3.5 group focus:outline-none">
+          <div class="w-11 h-11 rounded-2xl bg-harbor-900 border border-seafoam-500/40 group-hover:border-sunset-400 transition-colors flex items-center justify-center text-seafoam-400 shadow-sm shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              <circle cx="12" cy="9.5" r="1.4" fill="#FB923C" stroke="none" />
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-base sm:text-lg lg:text-xl tracking-tight text-harbor-900 leading-none">
+              CARRABELLE CARES
+            </span>
+            <span class="font-semibold text-[10px] tracking-[0.2em] text-seafoam-700 uppercase mt-1">
+              Carrabelle, FL • carrabellecares.store
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-1.5" aria-label="Primary Navigation">
+          <a href="#home" data-route="home" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Home</a>
+          <a href="#about" data-route="about" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">About Us</a>
+          <a href="#contact" data-route="contact" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Contact Us</a>
+          <a href="#privacy" data-route="privacy" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Privacy Policy</a>
+          <a href="#terms" data-route="terms" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">Terms of Use</a>
+        </nav>
+
+        <!-- Desktop CTA -->
+        <div class="hidden lg:flex items-center">
+          <a href="#contact" data-route="contact" class="nav-link inline-flex items-center gap-2 bg-harbor-900 hover:bg-harbor-800 text-white border border-seafoam-500/40 text-xs uppercase tracking-wider font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all">
+            <span>Get Help or Volunteer</span>
+            <svg class="w-3.5 h-3.5 text-seafoam-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden inline-flex items-center justify-center p-2.5 rounded-xl text-harbor-900 hover:bg-drift-200/70 focus:outline-none focus:ring-2 focus:ring-harbor-900">
+          <span class="sr-only">Toggle navigation menu</span>
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-drift-50 border-t border-drift-200 px-4 pt-3 pb-5 space-y-1.5 shadow-lg">
+      <a href="#home" data-route="home" class="nav-link mobile-nav-item block px-4 py-3 rounded-xl text-base font-semibold">Home</a>
+      <a href="#about" data-route="about" class="nav-link mobile-nav-item block px-4 py-3 rounded-xl text-base font-semibold">About Us</a>
+      <a href="#contact" data-route="contact" class="nav-link mobile-nav-item block px-4 py-3 rounded-xl text-base font-semibold">Contact Us</a>
+      <a href="#privacy" data-route="privacy" class="nav-link mobile-nav-item block px-4 py-3 rounded-xl text-base font-semibold">Privacy Policy</a>
+      <a href="#terms" data-route="terms" class="nav-link mobile-nav-item block px-4 py-3 rounded-xl text-base font-semibold">Terms of Use</a>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- =========================================================
+         PAGE 1: HOME
+         ========================================================= -->
+    <section id="page-home" class="page-view active" aria-labelledby="home-heading">
+
+      <div class="relative bg-drift-50 coastal-grid border-b border-drift-200 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+          <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-drift-200 shadow-xs text-xs font-semibold text-harbor-900">
+                <span class="w-2 h-2 rounded-full bg-seafoam-600"></span>
+                <span>Carrabelle, FL • 501(c)(3) Nonprofit • EIN: 20-4775253</span>
+              </div>
+
+              <h1 id="home-heading" class="font-display font-bold text-4xl sm:text-5xl lg:text-[3.7rem] tracking-tight leading-[1.08] text-harbor-900">
+                Neighbors Helping <span class="text-seafoam-700">Neighbors</span> Across <span class="text-sunset-600">Carrabelle</span>.
+              </h1>
+
+              <p class="text-base sm:text-lg text-ink-700 leading-relaxed max-w-2xl">
+                <strong>CARRABELLE CARES</strong> is a Franklin County, Florida 501(c)(3) charitable organization dedicated to providing compassionate local support, essential food and supply drives, senior outreach, and coastal community resilience in Carrabelle, FL.
+              </p>
+
+              <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                <a href="#contact" data-route="contact" class="nav-link inline-flex items-center justify-center gap-2 bg-harbor-900 hover:bg-harbor-800 text-white border border-seafoam-500/40 font-semibold px-6 py-3.5 rounded-xl shadow-md transition-all">
+                  <span>Request Support or Volunteer</span>
+                  <svg class="w-4 h-4 text-seafoam-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+                <a href="#about" data-route="about" class="nav-link inline-flex items-center justify-center gap-2 bg-white hover:bg-drift-100 text-harbor-900 border border-drift-300 font-semibold px-6 py-3.5 rounded-xl shadow-xs transition-all">
+                  <span>Learn About Our Mission</span>
+                </a>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-drift-200">
+                <div class="bg-white/95 rounded-2xl p-3.5 border border-drift-200">
+                  <p class="font-display font-bold text-xl sm:text-2xl text-harbor-900 leading-none">501(c)(3)</p>
+                  <p class="text-[11px] font-semibold text-ink-600 mt-1.5">Public Charity Status</p>
+                </div>
+                <div class="bg-white/95 rounded-2xl p-3.5 border border-drift-200">
+                  <p class="font-display font-bold text-xl sm:text-2xl text-seafoam-700 leading-none">Pantry</p>
+                  <p class="text-[11px] font-semibold text-ink-600 mt-1.5">Food & Essential Goods</p>
+                </div>
+                <div class="bg-white/95 rounded-2xl p-3.5 border border-drift-200">
+                  <p class="font-display font-bold text-xl sm:text-2xl text-sunset-600 leading-none">Outreach</p>
+                  <p class="text-[11px] font-semibold text-ink-600 mt-1.5">Families & Seniors</p>
+                </div>
+                <div class="bg-white/95 rounded-2xl p-3.5 border border-drift-200">
+                  <p class="font-display font-bold text-xl sm:text-2xl text-harbor-900 leading-none">FL 32322</p>
+                  <p class="text-[11px] font-semibold text-ink-600 mt-1.5">Carrabelle Community</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-5">
+              <div class="rounded-3xl overflow-hidden shadow-xl border-2 border-harbor-900/10 bg-gradient-to-br from-harbor-950 via-harbor-900 to-seafoam-700 aspect-[4/3] relative group">
+                <img
+                  src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&w=1200&q=80"
+                  alt="Volunteers preparing community food boxes and supplies for Carrabelle families"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <div class="hidden w-full h-full flex flex-col items-center justify-center text-white p-8 text-center">
+                  <p class="font-display font-bold text-2xl text-white">CARRABELLE CARES</p>
+                  <p class="text-xs uppercase tracking-widest text-seafoam-400 mt-1">Carrabelle, FL • EIN: 20-4775253</p>
+                </div>
+                <div class="absolute bottom-3 left-3 right-3 bg-harbor-950/90 backdrop-blur-md text-white px-4 py-3 rounded-2xl border border-seafoam-500/30 flex items-center justify-between">
+                  <div>
+                    <p class="text-[10px] uppercase tracking-widest text-seafoam-400 font-bold">Official Registry</p>
+                    <p class="text-xs font-semibold text-drift-100">carrabellecares.store • EIN: 20-4775253</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-sunset-500 text-white text-[11px] font-bold">501(c)(3)</span>
+                </div>
+              </div>
+
+              <div class="bg-harbor-900 text-white rounded-3xl p-6 shadow-md border border-harbor-800 flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-seafoam-500/15 border border-seafoam-400/40 text-seafoam-400 flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div class="space-y-1">
+                  <p class="text-[11px] font-bold uppercase tracking-widest text-sunset-400">Forgotten Coast Community Hub</p>
+                  <h2 class="font-display font-bold text-xl text-white">Serving Carrabelle & Beyond</h2>
+                  <p class="text-xs text-slate-300 leading-relaxed">
+                    Located at <strong>93 TALLAHASSEE ST, CARRABELLE FL 32322</strong>, connecting local families, seniors, and coastal neighbors with timely care and community resources.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Programs Explorer -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl space-y-2">
+            <span class="inline-block text-xs font-bold uppercase tracking-widest text-seafoam-700 bg-seafoam-50 border border-seafoam-100 px-3.5 py-1 rounded-full">Community Programs</span>
+            <h2 class="font-display font-bold text-3xl sm:text-5xl text-harbor-900 leading-tight">Practical Care When It Matters Most</h2>
+            <p class="text-ink-600 text-sm sm:text-base">Filter our local initiatives and expand any card to view how to request assistance or volunteer.</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter Programs">
+            <button type="button" data-filter="all" class="program-filter-pill px-4 py-2 rounded-full text-xs font-bold border transition bg-harbor-900 text-white border-harbor-900">All (4)</button>
+            <button type="button" data-filter="relief" class="program-filter-pill px-4 py-2 rounded-full text-xs font-bold border transition bg-white text-harbor-900 border-drift-300 hover:bg-drift-100">Food & Relief</button>
+            <button type="button" data-filter="seniors" class="program-filter-pill px-4 py-2 rounded-full text-xs font-bold border transition bg-white text-harbor-900 border-drift-300 hover:bg-drift-100">Seniors & Families</button>
+            <button type="button" data-filter="resilience" class="program-filter-pill px-4 py-2 rounded-full text-xs font-bold border transition bg-white text-harbor-900 border-drift-300 hover:bg-drift-100">Preparedness</button>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <article data-category="relief" class="program-card bg-white rounded-3xl overflow-hidden border border-drift-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
+            <div>
+              <div class="h-52 bg-harbor-900 relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&w=1000&q=80" alt="Food distribution and community care" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none';" />
+                <span class="absolute top-3.5 left-3.5 bg-harbor-950/85 text-seafoam-400 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Food & Relief</span>
+              </div>
+              <div class="p-6 sm:p-7 space-y-2.5">
+                <h3 class="font-display font-bold text-2xl text-harbor-900">Food Pantry & Essentials Drives</h3>
+                <p class="text-sm text-ink-600 leading-relaxed">Regular distributions of groceries, hygiene items, and household necessities to help local families navigate tight months with dignity.</p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 pb-6 pt-3 border-t border-drift-200">
+              <button type="button" class="expand-program-btn w-full flex items-center justify-between text-xs font-bold uppercase tracking-wider text-harbor-900 hover:text-seafoam-700 transition" aria-expanded="false">
+                <span>View Distribution Details</span>
+                <svg class="program-chevron w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="program-details hidden mt-3 pt-3 border-t border-dashed border-drift-300 text-xs text-ink-600 space-y-2">
+                <p><strong class="text-harbor-900">Location:</strong> 93 TALLAHASSEE ST, CARRABELLE FL 32322.</p>
+                <p><strong class="text-harbor-900">Contact:</strong> <a href="mailto:query@carrabellecares.store" class="text-seafoam-700 underline font-semibold">query@carrabellecares.store</a></p>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="seniors" class="program-card bg-white rounded-3xl overflow-hidden border border-drift-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
+            <div>
+              <div class="h-52 bg-harbor-900 relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1000&q=80" alt="Senior check-ins and family outreach" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none';" />
+                <span class="absolute top-3.5 left-3.5 bg-harbor-950/85 text-sunset-400 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Seniors & Families</span>
+              </div>
+              <div class="p-6 sm:p-7 space-y-2.5">
+                <h3 class="font-display font-bold text-2xl text-harbor-900">Senior Check-Ins & Family Support</h3>
+                <p class="text-sm text-ink-600 leading-relaxed">Friendly neighbor check-ins, seasonal gift drives, and resource referrals connecting older adults and working parents with local assistance.</p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 pb-6 pt-3 border-t border-drift-200">
+              <button type="button" class="expand-program-btn w-full flex items-center justify-between text-xs font-bold uppercase tracking-wider text-harbor-900 hover:text-seafoam-700 transition" aria-expanded="false">
+                <span>View Outreach Info</span>
+                <svg class="program-chevron w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="program-details hidden mt-3 pt-3 border-t border-dashed border-drift-300 text-xs text-ink-600 space-y-2">
+                <p><strong class="text-harbor-900">Volunteer Driven:</strong> Supported by dedicated Carrabelle residents and community partners.</p>
+                <p><strong class="text-harbor-900">Inquiries:</strong> Reach us anytime at <a href="mailto:query@carrabellecares.store" class="text-seafoam-700 underline font-semibold">query@carrabellecares.store</a>.</p>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="resilience" class="program-card bg-white rounded-3xl overflow-hidden border border-drift-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
+            <div>
+              <div class="h-52 bg-harbor-900 relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80" alt="Coastal preparedness and hurricane resilience in Florida" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none';" />
+                <span class="absolute top-3.5 left-3.5 bg-harbor-950/85 text-seafoam-400 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Preparedness</span>
+              </div>
+              <div class="p-6 sm:p-7 space-y-2.5">
+                <h3 class="font-display font-bold text-2xl text-harbor-900">Coastal Storm & Emergency Relief</h3>
+                <p class="text-sm text-ink-600 leading-relaxed">Coordinating emergency supplies, water, and rapid neighbor-to-neighbor assistance before and after Gulf Coast weather events.</p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 pb-6 pt-3 border-t border-drift-200">
+              <button type="button" class="expand-program-btn w-full flex items-center justify-between text-xs font-bold uppercase tracking-wider text-harbor-900 hover:text-seafoam-700 transition" aria-expanded="false">
+                <span>View Relief Coordination</span>
+                <svg class="program-chevron w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="program-details hidden mt-3 pt-3 border-t border-dashed border-drift-300 text-xs text-ink-600 space-y-2">
+                <p><strong class="text-harbor-900">Service Area:</strong> Carrabelle and surrounding Franklin County communities.</p>
+                <p><strong class="text-harbor-900">Tax-Exempt Status:</strong> Verified 501(c)(3) under EIN <strong>20-4775253</strong>.</p>
+              </div>
+            </div>
+          </article>
+
+          <article data-category="relief" class="program-card bg-white rounded-3xl overflow-hidden border border-drift-200 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
+            <div>
+              <div class="h-52 bg-harbor-900 relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=1000&q=80" alt="Local volunteers working together on community projects" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none';" />
+                <span class="absolute top-3.5 left-3.5 bg-harbor-950/85 text-sunset-400 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Volunteers</span>
+              </div>
+              <div class="p-6 sm:p-7 space-y-2.5">
+                <h3 class="font-display font-bold text-2xl text-harbor-900">Volunteer Mobilization & Giving</h3>
+                <p class="text-sm text-ink-600 leading-relaxed">Connecting willing hands, local churches, civic groups, and donors to maximize charitable impact throughout the year.</p>
+              </div>
+            </div>
+            <div class="px-6 sm:px-7 pb-6 pt-3 border-t border-drift-200">
+              <button type="button" class="expand-program-btn w-full flex items-center justify-between text-xs font-bold uppercase tracking-wider text-harbor-900 hover:text-seafoam-700 transition" aria-expanded="false">
+                <span>View How to Join</span>
+                <svg class="program-chevron w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
+              </button>
+              <div class="program-details hidden mt-3 pt-3 border-t border-dashed border-drift-300 text-xs text-ink-600 space-y-2">
+                <p><strong class="text-harbor-900">Organization:</strong> CARRABELLE CARES (EIN: 20-4775253)</p>
+                <p><strong class="text-harbor-900">Domain:</strong> carrabellecares.store</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: ABOUT US
+         ========================================================= -->
+    <section id="page-about" class="page-view" aria-labelledby="about-heading">
+      <div class="bg-harbor-900 text-white border-b border-harbor-800 py-16 sm:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-seafoam-400 mb-2">Mission & Governance</p>
+          <h1 id="about-heading" class="font-display font-bold text-4xl sm:text-6xl tracking-tight mb-4">About CARRABELLE CARES</h1>
+          <p class="text-slate-200 text-base sm:text-lg max-w-3xl leading-relaxed">
+            A Carrabelle, Florida 501(c)(3) nonprofit strengthening our coastal community through direct neighborly support, food security, and emergency resilience.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div class="lg:col-span-7 space-y-6 text-ink-700 leading-relaxed">
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-harbor-900">Compassionate Local Action on Florida's Forgotten Coast</h2>
+            <p>
+              <strong>CARRABELLE CARES</strong> was founded on a simple promise: no neighbor in Carrabelle should face hardship alone. Working hand-in-hand with volunteers, local families, and civic partners, we provide practical assistance that meets urgent needs and strengthens long-term community well-being.
+            </p>
+            <p>
+              Operating under Federal EIN <strong>20-4775253</strong> at <strong>93 TALLAHASSEE ST, CARRABELLE FL 32322</strong>, our 501(c)(3) charitable organization directs donations and volunteer effort straight into local food drives, senior check-ins, and coastal storm preparedness.
+            </p>
+            <div class="grid sm:grid-cols-3 gap-4 pt-2">
+              <div class="bg-white p-5 rounded-2xl border border-drift-200 shadow-xs">
+                <span class="inline-block text-xs font-bold text-seafoam-700 uppercase tracking-wider mb-1">01</span>
+                <h3 class="font-display font-bold text-lg text-harbor-900 mb-1.5">Dignified Care</h3>
+                <p class="text-xs sm:text-sm text-ink-600">Respectful, confidential support for individuals and families in need.</p>
+              </div>
+              <div class="bg-white p-5 rounded-2xl border border-drift-200 shadow-xs">
+                <span class="inline-block text-xs font-bold text-sunset-600 uppercase tracking-wider mb-1">02</span>
+                <h3 class="font-display font-bold text-lg text-harbor-900 mb-1.5">Local Impact</h3>
+                <p class="text-xs sm:text-sm text-ink-600">Resources focused directly on Carrabelle and Franklin County neighbors.</p>
+              </div>
+              <div class="bg-white p-5 rounded-2xl border border-drift-200 shadow-xs">
+                <span class="inline-block text-xs font-bold text-harbor-800 uppercase tracking-wider mb-1">03</span>
+                <h3 class="font-display font-bold text-lg text-harbor-900 mb-1.5">Transparency</h3>
+                <p class="text-xs sm:text-sm text-ink-600">Accountable 501(c)(3) stewardship guided by community volunteers.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-drift-200 shadow-sm space-y-6">
+              <div class="border-b border-drift-200 pb-4">
+                <span class="text-xs font-bold uppercase tracking-wider text-seafoam-700">Official Registry</span>
+                <h2 class="font-display font-bold text-2xl text-harbor-900 mt-1">Nonprofit Credentials</h2>
+              </div>
+              <dl class="space-y-4 text-sm">
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-ink-600">Legal Organization Name</dt>
+                  <dd class="font-bold text-harbor-900 text-base mt-0.5">CARRABELLE CARES</dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-ink-600">Federal Tax ID (EIN)</dt>
+                  <dd class="font-mono font-bold text-harbor-900 text-base mt-0.5">20-4775253</dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-ink-600">Address</dt>
+                  <dd class="font-medium text-harbor-900 mt-0.5">93 TALLAHASSEE ST, CARRABELLE FL 32322, United States</dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-ink-600">Official Email</dt>
+                  <dd class="mt-0.5"><a href="mailto:query@carrabellecares.store" class="font-semibold text-seafoam-700 hover:underline break-all">query@carrabellecares.store</a></dd>
+                </div>
+                <div>
+                  <dt class="text-xs font-semibold uppercase tracking-wider text-ink-600">Official Domain</dt>
+                  <dd class="font-semibold text-harbor-900 mt-0.5">carrabellecares.store</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: CONTACT US
+         ========================================================= -->
+    <section id="page-contact" class="page-view" aria-labelledby="contact-heading">
+      <div class="bg-harbor-900 text-white py-14 sm:py-20 border-b border-harbor-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-seafoam-400 mb-2">Community Desk</p>
+          <h1 id="contact-heading" class="font-display font-bold text-4xl sm:text-6xl tracking-tight mb-4">Contact Us</h1>
+          <p class="text-slate-200 text-base sm:text-lg max-w-3xl leading-relaxed">
+            Reach out to <strong>CARRABELLE CARES</strong> to request neighbor assistance, volunteer, donate supplies, or verify our 501(c)(3) status.
+          </p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid lg:grid-cols-12 gap-10 lg:gap-12">
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-drift-200 shadow-sm space-y-5">
+              <h2 class="font-display font-bold text-2xl text-harbor-900">CARRABELLE CARES</h2>
+              <div class="space-y-4 text-sm">
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-ink-600">Federal EIN</p>
+                  <p class="font-mono font-bold text-harbor-900 text-base">20-4775253</p>
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-ink-600">Address</p>
+                  <p class="font-bold text-harbor-900">93 TALLAHASSEE ST, CARRABELLE FL 32322, United States</p>
+                </div>
+                <div>
+                  <p class="text-xs font-bold uppercase tracking-wider text-ink-600">Email</p>
+                  <a href="mailto:query@carrabellecares.store" class="font-semibold text-seafoam-700 hover:underline break-all">query@carrabellecares.store</a>
+                  <button id="copy-email-btn" type="button" class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-semibold text-harbor-900 bg-drift-100 hover:bg-drift-200 px-3 py-1.5 rounded-lg transition">
+                    <span id="copy-email-label">Copy Email Address</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-drift-200 shadow-sm">
+              <h2 class="font-display font-bold text-3xl text-harbor-900 mb-2">Send a Message</h2>
+              <p class="text-sm text-ink-600 mb-6">Our team responds within 1–2 business days.</p>
+              <div id="contact-feedback" class="hidden mb-6 p-4 rounded-2xl border text-sm" role="status" aria-live="polite"></div>
+              <form id="contact-form" class="space-y-5" novalidate>
+                <div class="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="contact-name" class="block text-sm font-semibold text-harbor-900 mb-1.5">Full Name *</label>
+                    <input type="text" id="contact-name" name="name" required placeholder="Your full name" class="w-full px-4 py-3 rounded-xl border border-drift-300 bg-drift-50/70 focus:outline-none focus:ring-2 focus:ring-harbor-900 focus:bg-white transition" />
+                  </div>
+                  <div>
+                    <label for="contact-email" class="block text-sm font-semibold text-harbor-900 mb-1.5">Email Address *</label>
+                    <input type="email" id="contact-email" name="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl border border-drift-300 bg-drift-50/70 focus:outline-none focus:ring-2 focus:ring-harbor-900 focus:bg-white transition" />
+                  </div>
+                </div>
+                <div>
+                  <label for="contact-topic" class="block text-sm font-semibold text-harbor-900 mb-1.5">Topic</label>
+                  <select id="contact-topic" name="topic" class="w-full px-4 py-3 rounded-xl border border-drift-300 bg-drift-50/70 focus:outline-none focus:ring-2 focus:ring-harbor-900 focus:bg-white transition">
+                    <option value="Food Pantry & Essentials">Food Pantry & Essentials</option>
+                    <option value="Senior & Family Outreach">Senior & Family Outreach</option>
+                    <option value="Volunteer Opportunities">Volunteer Opportunities</option>
+                    <option value="501(c)(3) Verification (EIN: 20-4775253)">501(c)(3) Verification (EIN: 20-4775253)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="contact-message" class="block text-sm font-semibold text-harbor-900 mb-1.5">Message *</label>
+                  <textarea id="contact-message" name="message" rows="5" required placeholder="How can we help or how would you like to get involved?" class="w-full px-4 py-3 rounded-xl border border-drift-300 bg-drift-50/70 focus:outline-none focus:ring-2 focus:ring-harbor-900 focus:bg-white transition"></textarea>
+                </div>
+                <button type="submit" class="inline-flex items-center justify-center gap-2 bg-harbor-900 hover:bg-harbor-800 text-white border border-seafoam-500/40 font-semibold px-6 py-3.5 rounded-xl shadow-sm transition">Submit Inquiry</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 4: PRIVACY POLICY
+         ========================================================= -->
+    <section id="page-privacy" class="page-view" aria-labelledby="privacy-heading">
+      <div class="bg-harbor-900 text-white py-14 sm:py-16 border-b border-harbor-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 id="privacy-heading" class="font-display font-bold text-4xl sm:text-5xl tracking-tight mb-3">Privacy Policy</h1>
+          <p class="text-slate-300 text-sm">Effective Date: December 27, 2026 • <strong>carrabellecares.store</strong></p>
+        </div>
+      </div>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="bg-white rounded-3xl p-6 sm:p-10 border border-drift-200 shadow-xs space-y-6 text-ink-700 leading-relaxed text-sm sm:text-base">
+          <p><strong>CARRABELLE CARES</strong> (Federal EIN: <strong>20-4775253</strong>), located at <strong>93 TALLAHASSEE ST, CARRABELLE FL 32322, United States</strong>, is committed to safeguarding the privacy of community members, volunteers, donors, and visitors.</p>
+          <p>We collect only personal information voluntarily submitted through our contact form or email (<a href="mailto:query@carrabellecares.store" class="text-seafoam-700 underline">query@carrabellecares.store</a>) to coordinate local assistance and charitable tax receipts. We never sell, rent, or trade personal data to third parties.</p>
+          <p>This policy is governed by the laws of the <strong>State of Florida</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 5: TERMS OF USE
+         ========================================================= -->
+    <section id="page-terms" class="page-view" aria-labelledby="terms-heading">
+      <div class="bg-harbor-900 text-white py-14 sm:py-16 border-b border-harbor-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h1 id="terms-heading" class="font-display font-bold text-4xl sm:text-5xl tracking-tight mb-3">Terms of Use</h1>
+          <p class="text-slate-300 text-sm">Effective Date: December 27, 2026 • <strong>carrabellecares.store</strong></p>
+        </div>
+      </div>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="bg-white rounded-3xl p-6 sm:p-10 border border-drift-200 shadow-xs space-y-6 text-ink-700 leading-relaxed text-sm sm:text-base">
+          <p>Welcome to <strong>carrabellecares.store</strong>, the official website of <strong>CARRABELLE CARES</strong> (EIN: <strong>20-4775253</strong>), a Florida 501(c)(3) nonprofit organization.</p>
+          <p>All content, branding, and program information are provided strictly for charitable and community support purposes. These Terms are governed by the laws of the <strong>State of Florida</strong>.</p>
+          <p>Questions may be directed to <a href="mailto:query@carrabellecares.store" class="text-seafoam-700 underline font-semibold">query@carrabellecares.store</a>.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-harbor-950 text-drift-200 border-t border-harbor-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row justify-between gap-8 pb-8 border-b border-harbor-800">
+        <div class="space-y-2 max-w-md">
+          <p class="font-display font-bold text-white text-lg">CARRABELLE CARES</p>
+          <p class="text-xs text-slate-300">Federal EIN: <strong class="text-seafoam-400 font-mono">20-4775253</strong></p>
+          <p class="text-xs text-slate-300">93 TALLAHASSEE ST, CARRABELLE FL 32322, United States</p>
+          <p class="text-xs"><a href="mailto:query@carrabellecares.store" class="text-sunset-400 hover:text-white underline">query@carrabellecares.store</a></p>
+        </div>
+        <div class="flex flex-wrap gap-6 text-sm items-start">
+          <a href="#home" data-route="home" class="nav-link hover:text-seafoam-400 transition">Home</a>
+          <a href="#about" data-route="about" class="nav-link hover:text-seafoam-400 transition">About Us</a>
+          <a href="#contact" data-route="contact" class="nav-link hover:text-seafoam-400 transition">Contact Us</a>
+          <a href="#privacy" data-route="privacy" class="nav-link hover:text-seafoam-400 transition">Privacy Policy</a>
+          <a href="#terms" data-route="terms" class="nav-link hover:text-seafoam-400 transition">Terms of Use</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-400">
+        <p>© <span id="current-year">2026</span> CARRABELLE CARES. All rights reserved.</p>
+        <p>Official Domain: <span class="text-drift-100">carrabellecares.store</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const VALID_ROUTES = ['home', 'about', 'contact', 'privacy', 'terms'];
+      const pageViews = document.querySelectorAll('.page-view');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      function navigateTo(route, updateHash = true) {
+        const target = VALID_ROUTES.includes(route) ? route : 'home';
+        pageViews.forEach(s => s.classList.toggle('active', s.id === `page-${target}`));
+
+        navLinks.forEach(link => {
+          const r = link.getAttribute('data-route');
+          if (link.closest('header nav') || link.classList.contains('mobile-nav-item')) {
+            link.classList.toggle('bg-harbor-900', r === target);
+            link.classList.toggle('text-white', r === target);
+            link.classList.toggle('text-ink-700', r !== target);
+          }
+        });
+
+        if (updateHash) history.replaceState(null, '', `#${target}`);
+        if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          iconOpen.classList.remove('hidden');
+          iconClose.classList.add('hidden');
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navLinks.forEach(link => link.addEventListener('click', e => {
+        const r = link.getAttribute('data-route');
+        if (r) { e.preventDefault(); navigateTo(r, true); }
+      }));
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+          iconOpen.classList.toggle('hidden', !isHidden);
+          iconClose.classList.toggle('hidden', isHidden);
+        });
+      }
+
+      window.addEventListener('hashchange', () => {
+        navigateTo(window.location.hash.replace('#', '').toLowerCase() || 'home', false);
+      });
+      navigateTo(window.location.hash.replace('#', '').toLowerCase() || 'home', false);
+
+      // Filter pills
+      const pills = document.querySelectorAll('.program-filter-pill');
+      const cards = document.querySelectorAll('.program-card');
+      pills.forEach(pill => pill.addEventListener('click', () => {
+        const f = pill.getAttribute('data-filter');
+        pills.forEach(b => {
+          const active = b === pill;
+          b.classList.toggle('bg-harbor-900', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('border-harbor-900', active);
+          b.classList.toggle('bg-white', !active);
+          b.classList.toggle('text-harbor-900', !active);
+          b.classList.toggle('border-drift-300', !active);
+        });
+        cards.forEach(c => c.classList.toggle('hidden', f !== 'all' && c.getAttribute('data-category') !== f));
+      }));
+
+      // Expandable details
+      document.querySelectorAll('.expand-program-btn').forEach(btn => btn.addEventListener('click', () => {
+        const panel = btn.nextElementSibling;
+        const chev = btn.querySelector('.program-chevron');
+        if (!panel) return;
+        const hidden = panel.classList.toggle('hidden');
+        btn.setAttribute('aria-expanded', String(!hidden));
+        if (chev) chev.classList.toggle('rotate-180', !hidden);
+      }));
+
+      // Copy email
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyLabel = document.getElementById('copy-email-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', () => {
+          navigator.clipboard?.writeText('query@carrabellecares.store').catch(() => {});
+          copyLabel.textContent = 'Copied!';
+          setTimeout(() => { copyLabel.textContent = 'Copy Email Address'; }, 2200);
+        });
+      }
+
+      // Contact form
+      const form = document.getElementById('contact-form');
+      const feedback = document.getElementById('contact-feedback');
+      if (form && feedback) {
+        form.addEventListener('submit', e => {
+          e.preventDefault();
+          const name = document.getElementById('contact-name').value.trim();
+          const email = document.getElementById('contact-email').value.trim();
+          const message = document.getElementById('contact-message').value.trim();
+          if (!name || !email || !message) {
+            feedback.className = 'mb-6 p-4 rounded-2xl border border-red-400 bg-red-50 text-red-800 text-sm font-medium';
+            feedback.textContent = 'Please complete your name, email address, and message.';
+            feedback.classList.remove('hidden');
+            return;
+          }
+          feedback.className = 'mb-6 p-4 rounded-2xl border border-seafoam-500 bg-seafoam-50 text-harbor-900 text-sm';
+          feedback.innerHTML = `<p class="font-bold">Thank you! Your inquiry has been received.</p><p>You may also email <a href="mailto:query@carrabellecares.store" class="text-seafoam-700 underline font-semibold">query@carrabellecares.store</a>.</p>`;
+          feedback.classList.remove('hidden');
+          form.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
